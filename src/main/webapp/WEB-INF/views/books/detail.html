@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/base}">
+<body>
+<section layout:fragment="content">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="h5 mb-3">Chi tiết sách</h2>
+            <table class="table table-bordered">
+                <tr>
+                    <th style="width: 220px;">Mã số</th>
+                    <td th:text="${book.id}"></td>
+                </tr>
+                <tr>
+                    <th>Tên sách</th>
+                    <td th:text="${book.title}"></td>
+                </tr>
+                <tr>
+                    <th>Tác giả</th>
+                    <td th:text="${book.author}"></td>
+                </tr>
+                <tr>
+                    <th>Giá bán</th>
+                    <td th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')}"></td>
+                </tr>
+            </table>
+            <a class="btn btn-outline-secondary" th:href="@{/books}">Quay lại danh sách</a>
+        </div>
+    </div>
+</section>
+</body>
+</html>
+
